@@ -1,7 +1,7 @@
 {
   "name": "dsh-workspaces-scroll",
-  "version": "0.1.0",
-  "description": "Give every sidebar workspace its own scrolling session window; the row count is a setting, five by default.",
+  "version": "0.1.1",
+  "description": "让左侧栏每个展开的工作区拥有各自可滚动的会话窗口，替代「展开其余」；窗口行数是设置项，默认 5 行。",
   "type": "module",
   "license": "MIT",
   "author": "Jimmm-Yuuu",

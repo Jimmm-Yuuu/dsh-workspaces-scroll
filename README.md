@@ -1,58 +1,44 @@
----
-description: "Client plugin that gives every workspace its own scrolling session window with its own scrollbar, replacing the Show more control; the row count is a setting."
-kind: "package-reference"
----
-
 # dsh-workspaces-scroll
 
-## Install
+[![npm version](https://img.shields.io/npm/v/dsh-workspaces-scroll.svg)](https://www.npmjs.com/package/dsh-workspaces-scroll)
+[![license](https://img.shields.io/npm/l/dsh-workspaces-scroll.svg)](LICENSE)
 
-The package is on npm: [`dsh-workspaces-scroll`](https://www.npmjs.com/package/dsh-workspaces-scroll) (`0.1.0`, MIT).
+DeepSeek Harness 插件。**左侧栏每个展开的工作区各自拥有一个可滚动的会话窗口**：标题固定在上方，这个工作区的历史在窗口里滚动，每个窗口带自己的滚动条，工作区之间不共享滚动条；原来的「展开其余 N 个会话」不再出现。窗口行数是可配置的，默认 5 行。
 
-Install it into a DSH profile — the command resolves the package from the npm
-registry and registers its bundle:
+![三个工作区，各自滚动自己的会话窗口](docs/preview-00.gif)
+
+## 快速安装
+
+三种方式，任选一种。
+
+**① 让 DSH 里的 AI 帮你装** —— 在会话里把这句话发给模型：
+
+> 帮我安装 npm 上的 `dsh-workspaces-scroll` 插件，装好后重启宿主。
+
+**② 图形界面** —— 打开 **Plugins → Add plugin**，输入 `dsh-workspaces-scroll`，点 **Install**，按提示重启宿主。
+
+**③ 命令行** ——
 
 ```sh
 dsh plugin --profile <profile> add dsh-workspaces-scroll
 ```
 
-Then restart the host and open **Settings → Built-in plugins → Workspace windows**.
+桌面版用应用自带的 CLI 和 `desktop` 配置档；Web 版把 `<profile>` 换成 `web`。在 DSH Desktop 0.2.2-rc.5 上验证过；侧栏标记改名后插件会自己退场，不会留下填不满的窗口。
 
-To use a clone instead, open **Plugins → Add plugin** in DSH and pick that
-directory: DSH links a local directory instead of copying it.
+## 快速使用
 
-Installed on DSH Desktop 0.2.2-rc.5; the plugin claims nothing when a release
-renames the markers it drives.
+1. 在左侧栏展开任意工作区：它现在是一个固定高度的窗口，工作区标题留在原处。
+2. 把鼠标悬停在这个工作区的会话行上滚动滚轮，只有这个窗口在动；拖它自己的滚动条也一样。窗口滚到顶或到底之后，继续滚才会带动整个侧栏。
+3. 想改窗口多高：**设置 → 内置插件 → 工作区窗口**，填一个行数。
 
-## Summary
+![工作区窗口的设置项](docs/preview-01.gif)
 
-The shipped sidebar browser keeps each expanded Workspace short by rendering the
-first non-blank Sessions and putting the rest behind one **Show more** control at
-the end of the group. This plugin replaces that control with a window per
-Workspace: each expanded Workspace stays the configured number of Session rows
-tall, keeps its header pinned at the top, and scrolls its whole history inside
-itself with its own scrollbar.
+## 设置
 
-![Three workspaces, each scrolling its own session window](docs/preview-00.gif)
+只有一个设置项：**每个工作区的会话行数**，默认 5 行。
 
-Nothing else about the sidebar changes. The plugin adds no row markup and keeps no
-state of its own: it reads one Host setting, drives the shipped control to render
-the remaining rows, hides that control, and caps each Workspace's group section
-while keeping its rows scrollable. Its only other surface is one tab in Settings.
-
-## Settings
-
-One setting, **Session rows per workspace window**, five by default:
-
-- In DSH: **Settings → Built-in plugins → Workspace windows**. The value is a
-  number field with the browser's own up/down steps: `3`–`99` sets the window
-  height, and `-1` is the **original setting** — no window at all, the sidebar
-  keeps its short list and its **Show more** button. A change applies to the open
-  windows immediately.
-
-![The Workspace windows settings tab: the row count and the original setting](docs/preview-01.gif)
-
-- In the profile patch, as the row's `config`:
+- **在 DSH 里**：**设置 → 内置插件 → 工作区窗口**。输入框带浏览器自带的上下步进：填 `3`–`99` 设定窗口高度，填 `-1` 是**原版设置**——不生成窗口，侧栏保持原来的短列表和「展开其余」按钮。改动对已经打开的窗口立即生效。
+- **在配置档的 patch 里**：写成插件行的 `config`：
 
 ```yaml
 - insert:
@@ -62,59 +48,26 @@ One setting, **Session rows per workspace window**, five by default:
         rows: 8
 ```
 
-The window height is derived, not set directly: it is measured from the shipped
-list itself — the pinned header, one Session row's real height and the real gap
-between two rows — and multiplied by the configured count, so a host or theme that
-changes the row height keeps exactly that many rows in view instead of clipping.
-On the current host the rows are `32px` tall, `2px` apart, under a `32px` header,
-so five rows give `32 + 5×32 + 4×2 = 200px`. A field change rewrites the plugin
-configuration and resizes the windows at once; every later page load reads the
-stored value from the Host. A non-default value lives in the profile patch, a value
-equal to the default is stored as absent.
+窗口高度是量出来的，不是写死的：从侧栏列表本身量出固定的标题高度、一行会话的真实高度和两行之间的真实间距，再乘以配置的行数，所以换主题或宿主改了行高时，仍然恰好放下这么多行，而不是被裁掉。当前宿主上会话行 `32px`、行距 `2px`、标题 `32px`，5 行即 `32 + 5×32 + 4×2 = 200px`。改一次设置会重写插件配置并立刻调整窗口大小；之后每次打开页面都从宿主读回存下的值。非默认值写在配置档的 patch 里，等于默认值时存成“未设置”。
 
-## Behavior
+## 行为
 
-- Every expanded Workspace shows a window of the configured height plus its
-  header. The window does not grow with the history.
-- The workspace header stays pinned while its Session rows scroll beneath it, and
-  the window has its own scrollbar: wheel over that Workspace's rows in either
-  direction, or drag that window's bar. Once the window reaches an end, further
-  scrolling moves the sidebar column as before.
-- Workspaces stay separate, one below another; no scrollbar spans two of them.
-  Folding, renaming, creating a session in, or reordering a Workspace behaves as
-  before.
-- **Show more** no longer appears; every Session of an expanded Workspace is
-  already in its window.
-- Search keeps its own full-height result panel; the windows apply to the
-  browsing list only.
+- 每个展开的工作区显示一个配置高度的窗口，加上它自己的标题；窗口不随历史变长。
+- 标题固定，下面的会话行滚动：滚轮在任意方向都只作用于这个窗口，也可以拖这一条窗口的滑条。窗口到达两端后，继续滚动会像原来一样带动侧栏列。
+- 工作区彼此独立、上下排列，没有一条滚动条横跨两个工作区。折叠、重命名、在其中新建会话、拖动排序都和原来一样。
+- 「展开其余」不再出现：展开的工作区里每个会话都已经在窗口内。
+- 搜索保持自己的整页结果面板；窗口只作用于浏览列表。
 
-## Known limitations
+## 已知限制
 
-- Every Session of every expanded Workspace is rendered inside its window, so a
-  Workspace with a very long history costs more rows and more fill frames than the
-  shipped short list, even though only the configured rows are visible. The fill
-  runs one batch per animation frame.
-- The window does not scroll the active Session into view on its own; if that
-  Session sits below the visible rows, open the window and scroll to it, the same
-  as the shipped sidebar.
-- Dragging a Workspace to reorder it still works, but the insertion line drawn at
-  the section's top or bottom edge is clipped by the window's own overflow.
-- Workspace Tree grouping nests child Workspaces inside the parent's section, so a
-  child that is itself capped scrolls inside the parent's window. Sibling
-  grouping, the default, has one window per Workspace.
-- The one-list view (`Group by: In one list`) has no Workspace sections, so it
-  keeps its own layout without per-workspace windows.
-- The plugin relies on the shipped browser's markers: the list seat
-  (`data-sidebar-list-area`), the `data-row-key` values of the Workspace, Session
-  and reveal rows, and `aria-expanded` on the reveal control. It claims the list
-  only while that control is recognizable, and it drops the claim again if the
-  control stops revealing rows, so a DSH release that renames or repurposes them
-  leaves the sidebar with its own short list instead of a window it cannot fill.
-- It writes one style rule and one marker attribute; no markup, no storage, no
-  application state.
+- 展开的工作区里的每个会话都渲染进窗口，历史很长的工作区比原来的短列表多花一些渲染开销，虽然可见的只有配置的那几行。填充按动画帧一批批进行。
+- 窗口不会自动把当前会话滚进视野；当前会话在可见行以下时，打开窗口自己滚过去，和原来的侧栏一样。
+- 拖动工作区排序仍然可用，但画在分区上下边缘的插入线会被窗口自己的 overflow 裁掉。
+- 按「工作区树」分组时，子工作区嵌在父工作区的分区里，被限制高度的子工作区会在父窗口内部滚动；默认的“同级”分组是一个工作区一个窗口。
+- 单列表视图（`Group by: In one list`）没有工作区分区，不生成分工作区窗口。
+- 插件依赖侧栏内置的标记：列表容器（`data-sidebar-list-area`）、工作区 / 会话 / 揭示行的 `data-row-key`、揭示控件上的 `aria-expanded`。只有认出那个揭示控件才会接管，控件不再能揭示新行时也会放手，所以 DSH 升级后标记改名的话，侧栏会退回自己的短列表，而不是留下一个填不满的窗口。
+- 只写一条样式规则和一个标记属性：不加 DOM、不存数据、没有应用状态。
 
-## Turning it off
+## 关闭
 
-Disabling the bundle removes its style, its wheel listener, its observers, its
-animation frame and its marker; the sidebar returns to the short list with the
-**Show more** control.
+禁用这个 bundle 会移除它的样式、滚轮监听、观察器、动画帧和标记，侧栏回到原来的短列表和「展开其余」按钮。

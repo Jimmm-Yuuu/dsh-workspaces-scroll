@@ -1,8 +1,14 @@
 # Release checklist
 
+## 0.1.1
+
+- README 改成中文，开篇就是「让 DSH 里的 AI 装 / 图形界面 / 命令行」三条快速安装和一段快速使用；npm 上的描述同步成中文。
+- 去掉 README 顶部的 front matter：npm 会把它当正文显示在包页顶部。
+- 只改文档和描述，插件代码、配置项与行为与 0.1.0 相同。
+
 ## Package
 
-- `dsh-workspaces-scroll@0.1.0`, MIT, bundle patch + web client half, one Host
+- `dsh-workspaces-scroll@0.1.1`, MIT, bundle patch + web client half, one Host
   setting (`rows`: 5 by default, 3–99, or -1 for the original sidebar) and its own
   settings tab.
 - Contents verified with `npm pack --dry-run`: 15 files, about 1.6 MB packed; the
@@ -66,7 +72,7 @@ and a restart does the same.
 
 - The manifest carries `repository`, `homepage` and `bugs` for
   `https://github.com/Jimmm-Yuuu/dsh-workspaces-scroll`, and the repository is
-  pushed with the `v0.1.0` tag.
+  pushed to that remote.
 - `npm publish` from this directory (unscoped name, so `--access public` is not
   needed).
 - Open one entry in the `awesome-dsh-plugin` registry (PR against that repo; it
