@@ -13,6 +13,14 @@
     "scroll",
     "session-list"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jimmm-Yuuu/dsh-workspaces-scroll.git"
+  },
+  "homepage": "https://github.com/Jimmm-Yuuu/dsh-workspaces-scroll#readme",
+  "bugs": {
+    "url": "https://github.com/Jimmm-Yuuu/dsh-workspaces-scroll/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
