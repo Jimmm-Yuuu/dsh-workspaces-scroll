@@ -7,13 +7,19 @@ kind: "package-reference"
 
 ## Install
 
+The package is on npm: [`dsh-workspaces-scroll`](https://www.npmjs.com/package/dsh-workspaces-scroll) (`0.1.0`, MIT).
+
+Install it into a DSH profile — the command resolves the package from the npm
+registry and registers its bundle:
+
 ```sh
 dsh plugin --profile <profile> add dsh-workspaces-scroll
 ```
 
-Or open **Plugins → Add plugin** in DSH and pick the package directory of a
-cloned checkout: DSH links a local directory instead of copying it. The registry
-copy also appears in the plugin market inside DSH. Restart the host when it asks.
+Then restart the host and open **Settings → Built-in plugins → Workspace windows**.
+
+To use a clone instead, open **Plugins → Add plugin** in DSH and pick that
+directory: DSH links a local directory instead of copying it.
 
 Installed on DSH Desktop 0.2.2-rc.5; the plugin claims nothing when a release
 renames the markers it drives.
