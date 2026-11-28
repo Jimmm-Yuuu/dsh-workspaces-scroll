@@ -1,5 +1,7 @@
 # dsh-workspaces-scroll
 
+**简体中文** · [English](README.en.md)
+
 [![npm version](https://img.shields.io/npm/v/dsh-workspaces-scroll.svg)](https://www.npmjs.com/package/dsh-workspaces-scroll)
 [![license](https://img.shields.io/npm/l/dsh-workspaces-scroll.svg)](LICENSE)
 
