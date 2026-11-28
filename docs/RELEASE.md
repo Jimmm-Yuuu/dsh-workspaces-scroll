@@ -13,7 +13,7 @@
 
 ## Verified on the running installation
 
-DSH Desktop 0.1.5-rc.1, page at 150% scaling, two Workspaces (one with 48 Sessions):
+DSH Desktop 0.2.2-rc.5, page at 150% scaling, two Workspaces (one with 48 Sessions):
 
 - One window per expanded Workspace: the configured rows (five by default) exactly
   visible, the window's own scrollbar, `scrollbar-gutter: stable`. The height is
@@ -64,18 +64,13 @@ and a restart does the same.
 
 ## Upload
 
-1. Fill the two repository fields once the GitHub repository exists:
-
-   ```json
-   "repository": { "type": "git", "url": "git+https://github.com/<you>/dsh-workspaces-scroll.git" },
-   "homepage": "https://github.com/<you>/dsh-workspaces-scroll#readme",
-   ```
-
-2. `npm publish` from this directory (unscoped name, so `--access public` is not
-   needed).
-3. Push this directory to the new GitHub repository and tag `v0.1.0`.
-4. Open one entry in the `awesome-dsh-plugin` registry (PR against that repo; it
-   is the catalog the market reads, usually picked up within a day):
+- The manifest carries `repository`, `homepage` and `bugs` for
+  `https://github.com/Jimmm-Yuuu/dsh-workspaces-scroll`, and the repository is
+  pushed with the `v0.1.0` tag.
+- `npm publish` from this directory (unscoped name, so `--access public` is not
+  needed).
+- Open one entry in the `awesome-dsh-plugin` registry (PR against that repo; it
+  is the catalog the market reads, usually picked up within a day):
 
    > workspaces-scroll — every sidebar workspace gets its own scrolling session
    > window with a pinned header, replacing the Show more control; the row count is

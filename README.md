@@ -7,16 +7,15 @@ kind: "package-reference"
 
 ## Install
 
-Clone the repository, then install that folder as a local bundle: open
-**Plugins → Add plugin** in DSH, choose the cloned `dsh-workspaces-scroll`
-directory, and restart the host when it asks. DSH links a local directory
-instead of copying it, so nothing has to be published for this route.
+```sh
+dsh plugin --profile <profile> add dsh-workspaces-scroll
+```
 
-0.1.0 lives on GitHub only. The registry routes — `dsh plugin add` with the
-package name, and the plugin market inside DSH — work once the package is
-published to npm.
+Or open **Plugins → Add plugin** in DSH and pick the package directory of a
+cloned checkout: DSH links a local directory instead of copying it. The registry
+copy also appears in the plugin market inside DSH. Restart the host when it asks.
 
-Installed on DSH 0.1.5-rc.1 Desktop; the plugin claims nothing when a release
+Installed on DSH Desktop 0.2.2-rc.5; the plugin claims nothing when a release
 renames the markers it drives.
 
 ## Summary
