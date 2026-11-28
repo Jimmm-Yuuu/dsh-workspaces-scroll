@@ -1,0 +1,109 @@
+# Release checklist
+
+## Package
+
+- `dsh-workspaces-scroll@0.1.0`, MIT, bundle patch + web client half, one Host
+  setting (`rows`: 5 by default, 3–99, or -1 for the original sidebar) and its own
+  settings tab.
+- Contents verified with `npm pack --dry-run`: 15 files, about 1.6 MB packed; the
+  two demo GIFs (1.4 MB and 0.44 MB) are most of it.
+- Host half imports `@deepseek-ai/schemastery` (`^3.19.0`) for the Config schema;
+  validating `{}` fills the default 5, `-1` and every integer in 3–99 pass, and
+  out-of-range values are rejected at activation.
+
+## Verified on the running installation
+
+DSH Desktop 0.1.5-rc.1, page at 150% scaling, two Workspaces (one with 48 Sessions):
+
+- One window per expanded Workspace: the configured rows (five by default) exactly
+  visible, the window's own scrollbar, `scrollbar-gutter: stable`. The height is
+  measured from the shipped header, one Session row and the real row gap, then
+  tracked with a `ResizeObserver`, so a changed row height keeps the count exact
+  instead of clipping.
+- Header stays pinned while rows scroll (`position: sticky` on the hover-card
+  anchor, `top: 0`).
+- Wheel over a window scrolls only that window, both directions; the other
+  windows keep their position. At either end the event is left alone and the
+  sidebar column takes over as before.
+- Every Session of the expanded Workspace is rendered and the shipped reveal
+  control is gone.
+- Disabling the bundle removes the style, the wheel listener, the observers, the
+  animation frame and the marker; the sidebar returns to the shipped short list.
+
+Settings, verified in the same session (number field with the browser steps):
+
+- The plugin contributes a **Workspace windows** tab under Settings → Built-in
+  plugins (the `settings.plugins.tab` list), and the tab renders the row-count
+  number field with the stored value.
+- Entering a number rewrites the plugin configuration and resizes the open windows
+  at once: `6` was stored as `rows: 6` and produced six-row windows, and returning
+  to the default `5` removed the override again, because the default is stored as
+  absent.
+- Entering `-1` annotated the control as **original setting** (原版设置) and gave the
+  sidebar back its shipped list: the raised watermarks were dropped through each
+  group's collapse control, so the five short rows and the **Show more** button
+  returned; a later number switched the windows back on.
+- With the Host half not yet reloaded (its Config still not volatile), the tab
+  appears but reports that no configuration was found instead of showing a broken
+  field.
+
+Values above the six rows used in that run were not exercised end to end; the
+3–99 range is enforced by the schema and the field's `min`/`max`. On this host the
+measured geometry equals the constants (header 32, row 32, gap 2), so the measured
+height matched the previous constant formula exactly.
+
+Not covered: the search results panel, Workspace Tree grouping, the flat "In one
+list" view, light theme, and narrow (390 px) sidebar states.
+
+## Notes for the next release
+
+The Client half hot-reloads on file changes. A changed Host half — including its
+Config schema — only takes effect after the entry is reloaded: toggling
+`include:workspaces-scroll` off and on through the plugin manager reloads it live,
+and a restart does the same.
+
+## Upload
+
+1. Fill the two repository fields once the GitHub repository exists:
+
+   ```json
+   "repository": { "type": "git", "url": "git+https://github.com/<you>/dsh-workspaces-scroll.git" },
+   "homepage": "https://github.com/<you>/dsh-workspaces-scroll#readme",
+   ```
+
+2. `npm publish` from this directory (unscoped name, so `--access public` is not
+   needed).
+3. Push this directory to the new GitHub repository and tag `v0.1.0`.
+4. Open one entry in the `awesome-dsh-plugin` registry (PR against that repo; it
+   is the catalog the market reads, usually picked up within a day):
+
+   > workspaces-scroll — every sidebar workspace gets its own scrolling session
+   > window with a pinned header, replacing the Show more control; the row count is
+   > a setting. npm: `dsh-workspaces-scroll`, repo: `https://github.com/<you>/dsh-workspaces-scroll`
+
+## Installing locally from this directory
+
+```sh
+dsh plugin --profile <profile> add "link:<path-to-checkout>/dsh-workspaces-scroll"
+```
+
+The profile lists the package in `dependencies` and `dsh.profile.bundles`; the
+client half hot-reloads on file changes while the page is open, the Host half
+needs a reload. Renaming the package again means repeating that step, because pnpm
+keys the link by name; a stale `pnpm-lock.yaml` is harmless at runtime and is
+repaired by the next `dsh plugin --profile <profile> install`.
+
+## Identity notes
+
+- `client.js` registers the client module under the package name; it must match
+  `package.json` and the `name` in `cordis.patch.yml`.
+- The Host half hands `rows` to the page as
+  `globalThis.__DSH_WORKSPACES_SCROLL__.rows` through the
+  `webserver/index-inject` table; the Client half falls back to five rows when
+  that global is absent, so a Host-half failure degrades instead of breaking.
+- The settings tab writes through `ctx.remote.settings` (`describe`/`mutate`) and
+  needs the injected `remote` and `remote.settings` services; the DOM behavior does
+  not, so a missing settings transport only costs the tab.
+- No `engines.dsh` range is declared on purpose: the plugin degrades to doing
+  nothing when the markers it drives change, and a wrong range would block
+  installation on builds it works on.

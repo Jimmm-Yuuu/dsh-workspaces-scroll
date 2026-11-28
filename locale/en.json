@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Workspace session windows",
+    "description": "Each expanded workspace in the left sidebar gets its own fixed-height scrolling window: the workspace header stays pinned at the top, the workspace's whole conversation history scrolls inside it with that window's own scrollbar, and workspaces never share a scrollbar. The Show more control no longer appears. The row count is a plugin setting (Settings → Built-in plugins → Workspace windows), five rows by default, adjustable between 3 and 99, and -1 restores the original sidebar; a very long workspace renders all its rows inside the window, the plugin relies on the sidebar's shipped list markers and does nothing once they are renamed, and the flat \"In one list\" view gets no per-workspace windows. Search and its full-height result panel stay as they were.",
+    "detail": "docs/DETAIL.md"
+  }
+}

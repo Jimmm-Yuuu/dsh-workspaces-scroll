@@ -1,0 +1,5 @@
+- insert:
+    - id: workspaces-scroll
+      name: 'dsh-workspaces-scroll'
+      config:
+        rows: 5
