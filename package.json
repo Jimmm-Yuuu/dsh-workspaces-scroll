@@ -1,9 +1,12 @@
 {
   "name": "dsh-workspaces-scroll",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "让左侧栏每个展开的工作区拥有各自可滚动的会话窗口，替代「展开其余」；窗口行数是设置项，默认 5 行。",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
   "author": "Jimmm-Yuuu",
   "keywords": [
     "dsh",

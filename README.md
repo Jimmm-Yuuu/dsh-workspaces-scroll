@@ -25,7 +25,7 @@ DeepSeek Harness 插件。**左侧栏每个展开的工作区各自拥有一个�
 dsh plugin --profile <profile> add dsh-workspaces-scroll
 ```
 
-桌面版用应用自带的 CLI 和 `desktop` 配置档；Web 版把 `<profile>` 换成 `web`。在 DSH Desktop 0.2.2-rc.5 上验证过；侧栏标记改名后插件会自己退场，不会留下填不满的窗口。
+桌面版用应用自带的 CLI 和 `desktop` 配置档；Web 版把 `<profile>` 换成 `web`。需要 DSH 0.2.2-rc.1 及以上（在 DSH Desktop 0.2.2-rc.5 上验证过）；侧栏标记改名后插件会自己退场，不会留下填不满的窗口。
 
 ## 快速使用
 

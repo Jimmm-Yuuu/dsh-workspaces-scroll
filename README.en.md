@@ -25,7 +25,7 @@ Any of the three routes.
 dsh plugin --profile <profile> add dsh-workspaces-scroll
 ```
 
-Desktop uses the bundled CLI and the `desktop` profile; on the web version use `web`. Verified on DSH Desktop 0.2.2-rc.5; the plugin claims nothing when a release renames the sidebar markers, so the sidebar falls back to its own short list instead of a window it cannot fill.
+Desktop uses the bundled CLI and the `desktop` profile; on the web version use `web`. Requires DSH 0.2.2-rc.1 or later (verified on DSH Desktop 0.2.2-rc.5); the plugin claims nothing when a release renames the sidebar markers, so the sidebar falls back to its own short list instead of a window it cannot fill.
 
 ## Quick use
 

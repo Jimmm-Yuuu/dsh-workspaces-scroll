@@ -1,5 +1,11 @@
 # Release checklist
 
+## 0.1.2
+
+- 声明 `engines.dsh`：`>=0.2.2-rc.1 <0.3.0-0`。市场卡片此前显示「未声明宿主要求」，因为已发布的 `package.json` 没有这个字段；目录的 npm 探测会读取它，发布后卡片显示成这个范围，不需要再改目录条目。
+- 判定用 node-semver 实测：`0.2.2-rc.1`、`0.2.2-rc.5`、`0.2.2`、`0.2.3` 匹配；`0.2.1`、`0.3.0-0`、`0.3.0-rc.1`、`0.3.0` 不匹配。上界写成 `0.3.0-0` 而不是 `0.3.0`，是为了在 `includePrerelease` 语义下也排除 0.3.0 的预发布版。
+- 只改元数据：插件代码、配置项与行为与 0.1.1 相同。
+
 ## 0.1.1
 
 - README 改成中文，开篇就是「让 DSH 里的 AI 装 / 图形界面 / 命令行」三条快速安装和一段快速使用；npm 上的描述同步成中文。
@@ -9,10 +15,12 @@
 
 ## Package
 
-- `dsh-workspaces-scroll@0.1.1`, MIT, bundle patch + web client half, one Host
+- `dsh-workspaces-scroll@0.1.2`, MIT, bundle patch + web client half, one Host
   setting (`rows`: 5 by default, 3–99, or -1 for the original sidebar) and its own
   settings tab.
-- Contents verified with `npm pack --dry-run`: 15 files, about 1.6 MB packed; the
+- `engines.dsh` is `>=0.2.2-rc.1 <0.3.0-0`; nothing below that bound has been
+  tested, and 0.3.0 prereleases are excluded on purpose.
+- Contents verified with `npm pack`: 16 files, about 1.6 MB packed; the
   two demo GIFs (1.4 MB and 0.44 MB) are most of it.
 - Host half imports `@deepseek-ai/schemastery` (`^3.19.0`) for the Config schema;
   validating `{}` fills the default 5, `-1` and every integer in 3–99 pass, and
@@ -106,6 +114,8 @@ repaired by the next `dsh plugin --profile <profile> install`.
 - The settings tab writes through `ctx.remote.settings` (`describe`/`mutate`) and
   needs the injected `remote` and `remote.settings` services; the DOM behavior does
   not, so a missing settings transport only costs the tab.
-- No `engines.dsh` range is declared on purpose: the plugin degrades to doing
-  nothing when the markers it drives change, and a wrong range would block
-  installation on builds it works on.
+- `engines.dsh` is declared as `>=0.2.2-rc.1 <0.3.0-0`: the plugin is verified on
+  0.2.2-rc.5, so the lower bound is the first 0.2.2 prerelease, and the upper bound
+  is `0.3.0-0` so no 0.3.0 prerelease matches either. The plugin still degrades to
+  doing nothing when the markers it drives change; the range only states what has
+  been tested, so the market can show a host requirement instead of none.
