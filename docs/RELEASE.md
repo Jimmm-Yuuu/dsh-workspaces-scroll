@@ -1,5 +1,10 @@
 # Release checklist
 
+## 0.1.3
+
+- 只带 README 的图片修复。0.1.2 在 `2026-12-01T09:06:23Z` 发布，早于 jsDelivr 那次提交（`52fa83d`），所以 0.1.2 的 tarball 里 README 仍是相对路径，npm 页两张 GIF 依然是坏图。0.1.3 与 0.1.2 内容相同，只把两个 README 的图片换成绝对地址。
+- 再次确认 tarball 只有 16 个文件，`screenshots.json` 不进包（它只给目录与市场从仓库取图）。
+
 ## 0.1.2
 
 - 声明 `engines.dsh`：`>=0.2.2-rc.1 <0.3.0-0`。市场卡片此前显示「未声明宿主要求」，因为已发布的 `package.json` 没有这个字段；目录的 npm 探测会读取它，发布后卡片显示成这个范围，不需要再改目录条目。
@@ -16,7 +21,7 @@
 
 ## Package
 
-- `dsh-workspaces-scroll@0.1.2`, MIT, bundle patch + web client half, one Host
+- `dsh-workspaces-scroll@0.1.3`, MIT, bundle patch + web client half, one Host
   setting (`rows`: 5 by default, 3–99, or -1 for the original sidebar) and its own
   settings tab.
 - `engines.dsh` is `>=0.2.2-rc.1 <0.3.0-0`; nothing below that bound has been
