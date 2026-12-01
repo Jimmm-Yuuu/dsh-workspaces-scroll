@@ -7,7 +7,7 @@
 
 DeepSeek Harness plugin. **Every expanded workspace in the left sidebar gets its own scrollable session window**: the workspace header stays pinned at the top, that workspace's history scrolls inside the window, each window carries its own scrollbar, and no scrollbar spans two workspaces. The shipped **Show more** control no longer appears. The row count is a setting, five rows by default.
 
-![Three workspaces, each scrolling its own session window](docs/preview-00.gif)
+![Three workspaces, each scrolling its own session window](https://cdn.jsdelivr.net/gh/Jimmm-Yuuu/dsh-workspaces-scroll@main/docs/preview-00.gif)
 
 ## Install
 
@@ -33,7 +33,7 @@ Desktop uses the bundled CLI and the `desktop` profile; on the web version use `
 2. Hover the workspace's session rows and scroll: only that window moves, and dragging its own scrollbar does the same. Once the window reaches either end, further scrolling moves the sidebar column as before.
 3. To change the window height: **Settings → Built-in plugins → Workspace windows**, enter a row count.
 
-![The Workspace windows settings tab](docs/preview-01.gif)
+![The Workspace windows settings tab](https://cdn.jsdelivr.net/gh/Jimmm-Yuuu/dsh-workspaces-scroll@main/docs/preview-01.gif)
 
 ## Settings
 

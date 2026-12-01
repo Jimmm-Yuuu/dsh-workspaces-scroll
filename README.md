@@ -7,7 +7,7 @@
 
 DeepSeek Harness 插件。**左侧栏每个展开的工作区各自拥有一个可滚动的会话窗口**：标题固定在上方，这个工作区的历史在窗口里滚动，每个窗口带自己的滚动条，工作区之间不共享滚动条；原来的「展开其余 N 个会话」不再出现。窗口行数是可配置的，默认 5 行。
 
-![三个工作区，各自滚动自己的会话窗口](docs/preview-00.gif)
+![三个工作区，各自滚动自己的会话窗口](https://cdn.jsdelivr.net/gh/Jimmm-Yuuu/dsh-workspaces-scroll@main/docs/preview-00.gif)
 
 ## 快速安装
 
@@ -33,7 +33,7 @@ dsh plugin --profile <profile> add dsh-workspaces-scroll
 2. 把鼠标悬停在这个工作区的会话行上滚动滚轮，只有这个窗口在动；拖它自己的滚动条也一样。窗口滚到顶或到底之后，继续滚才会带动整个侧栏。
 3. 想改窗口多高：**设置 → 内置插件 → 工作区窗口**，填一个行数。
 
-![工作区窗口的设置项](docs/preview-01.gif)
+![工作区窗口的设置项](https://cdn.jsdelivr.net/gh/Jimmm-Yuuu/dsh-workspaces-scroll@main/docs/preview-01.gif)
 
 ## 设置
 
